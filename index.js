@@ -3,7 +3,7 @@ const app = express()
 require('dotenv').config()
 const cors = require('cors')
 require('./config/connection')
-const router = require('./routes/router')
+const router = require('./modules/aiTools/aiTools.routes')
 
 app.use(cors())
 app.use(express.json())
