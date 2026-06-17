@@ -28,7 +28,7 @@ exports.loginController = async(req,res)=>{
         const {email,password} = req.body
         const user = await users.findOne({email,password})
         if(!user){
-            return res.status(401).json({
+            return res.status(404).json({
                 success: false,
                 message: "Incorrect Email or Password, Please try again",
             })
