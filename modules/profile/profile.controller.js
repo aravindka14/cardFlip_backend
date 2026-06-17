@@ -26,8 +26,7 @@ exports.getProfileController = async (req, res) => {
 // create profile
 exports.createProfileController = async (req, res) => {
   try {
-    const { name, lastName, Dob, age, gender, designation, bio } =
-      req.body;
+    const { name, lastName, Dob, age, gender, designation, bio } = req.body;
     const profile = new Profile({
       user_id: req.userId,
       name,
@@ -48,6 +47,53 @@ exports.createProfileController = async (req, res) => {
     res.status(500).json({
       success: false,
       message: "Failed to create profile",
+      error: error.message,
+    });
+  }
+};
+
+// update profile
+exports.updateProfileController = async (req, res) => {
+  try {
+    const { name, lastName, Dob, age, gender, designation, bio } = req.body;
+    const updateData = {
+      name,
+      lastName,
+      Dob,
+      age,
+      gender,
+      designation,
+      bio,
+    };
+
+    if (req.file) {
+      updateData.userImg = req.file.path;
+    }
+
+    const profile = await Profile.findOneAndUpdate(
+      { user_id: req.userId },
+      updateData,
+      {
+        new: true,
+        runValidators: true,
+      },
+    );
+
+    if (!profile) {
+      return res.status(404).json({
+        success: false,
+        message: "Profile not found",
+      });
+    }
+
+    return res.status(200).json({
+      success: true,
+      data: profile,
+    });
+  } catch (error) {
+    return res.status(500).json({
+      success: false,
+      message: "Failed to update profile",
       error: error.message,
     });
   }
